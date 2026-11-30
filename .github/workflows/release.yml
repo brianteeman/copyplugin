@@ -27,8 +27,8 @@ jobs:
 
       - name: Build installable plugin ZIP
         run: |
-          zip -r "$GITHUB_WORKSPACE/plg_system_copycode.zip" \
-            copycode.xml services src language media
+          cd plg_system_copycode
+          zip -r "$GITHUB_WORKSPACE/plg_system_copycode.zip" .
 
       - name: Upload package to GitHub release
         env:

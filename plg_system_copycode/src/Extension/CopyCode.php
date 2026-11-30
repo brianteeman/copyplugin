@@ -9,16 +9,16 @@
 
 declare(strict_types=1);
 
-namespace Brian\Plugin\System\CopyCode\Extension;
+namespace Brian\\Plugin\\System\\CopyCode\\Extension;
 
-use Joomla\CMS\Application\CMSApplicationInterface;
-use Joomla\CMS\Event\Application\BeforeCompileHeadEvent;
-use Joomla\CMS\Language\Text;
-use Joomla\CMS\Plugin\CMSPlugin;
-use Joomla\CMS\WebAsset\WebAssetManager;
-use Joomla\Event\SubscriberInterface;
+use Joomla\\CMS\\Application\\CMSApplicationInterface;
+use Joomla\\CMS\\Event\\Application\\BeforeCompileHeadEvent;
+use Joomla\\CMS\\Language\\Text;
+use Joomla\\CMS\\Plugin\\CMSPlugin;
+use Joomla\\CMS\\WebAsset\\WebAssetManager;
+use Joomla\\Event\\SubscriberInterface;
 
-\defined('_JEXEC') or die;
+\\defined('_JEXEC') or die;
 
 /**
  * CopyCode System plugin.
@@ -27,13 +27,6 @@ use Joomla\Event\SubscriberInterface;
  */
 final class CopyCode extends CMSPlugin implements SubscriberInterface
 {
-    /**
-     * Load the language file on instantiation.
-     *
-     * @var bool
-     */
-    protected $autoloadLanguage = true;
-
     /**
      * Constructor.
      */
@@ -65,6 +58,9 @@ final class CopyCode extends CMSPlugin implements SubscriberInterface
             return;
         }
 
+        // Load language strings before registering them for JavaScript.
+        $this->loadLanguage();
+
         /** @var WebAssetManager $wa */
         $wa = $app->getDocument()->getWebAssetManager();
 
@@ -80,7 +76,6 @@ final class CopyCode extends CMSPlugin implements SubscriberInterface
             'media/plg_system_copycode/css/copycode.css'
         );
 
-        // Load the language strings for JavaScript.
         Text::script('PLG_SYSTEM_COPYCODE_COPY');
         Text::script('PLG_SYSTEM_COPYCODE_COPIED');
         Text::script('PLG_SYSTEM_COPYCODE_FAILED');
