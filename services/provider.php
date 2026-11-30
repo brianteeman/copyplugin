@@ -9,10 +9,7 @@
 
 declare(strict_types=1);
 
-namespace Joomla\Plugin\System\CopyCode\Service;
-
 use Brian\Plugin\System\CopyCode\Extension\CopyCode;
-use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Extension\PluginInterface;
 use Joomla\CMS\Factory;
 use Joomla\CMS\Plugin\PluginHelper;
