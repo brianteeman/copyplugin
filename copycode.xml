@@ -7,25 +7,22 @@
 	<license>GNU General Public License version 2 or later; see LICENSE.txt</license>
 	<authorEmail>brian@teeman.net</authorEmail>
 	<authorUrl>https://brian.teeman.net</authorUrl>
-	<version>1.0.0</version>
+	<version>1.1.0</version>
 	<description><![CDATA[PLG_SYSTEM_COPYCODE_XML_DESCRIPTION]]></description>
 	<namespace path="src">Brian\Plugin\System\CopyCode</namespace>
 	<updateservers>
 		<server type="extension" priority="1" name="CopyCode Update Site">https://raw.githubusercontent.com/brianteeman/copyplugin/main/manifest.xml</server>
 	</updateservers>
 	<files>
-        <folder plugin="copycode">services</folder>
-        <folder>src</folder>
-    </files>
-
-    <languages>
-        <language tag="en-GB">language/en-GB/plg_system_copycode.ini</language>
-        <language tag="en-GB">language/en-GB/plg_system_copycode.sys.ini</language>
-    </languages>
-
-    <media destination="plg_system_copycode" folder="media">
-        <folder>js</folder>
-        <folder>css</folder>
-    </media>
-
+		<folder plugin="copycode">services</folder>
+		<folder>src</folder>
+	</files>
+	<languages>
+		<language tag="en-GB">language/en-GB/plg_system_copycode.ini</language>
+		<language tag="en-GB">language/en-GB/plg_system_copycode.sys.ini</language>
+	</languages>
+	<media destination="plg_system_copycode" folder="media">
+		<folder>js</folder>
+		<folder>css</folder>
+	</media>
 </extension>

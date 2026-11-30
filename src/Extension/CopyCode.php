@@ -11,50 +11,53 @@ declare(strict_types=1);
 
 namespace Brian\Plugin\System\CopyCode\Extension;
 
+use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Event\Application\BeforeCompileHeadEvent;
 use Joomla\CMS\Language\Text;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\CMS\WebAsset\WebAssetManager;
 use Joomla\Event\SubscriberInterface;
 
-// no direct access
 \defined('_JEXEC') or die;
 
 /**
  * CopyCode System plugin.
- * Adds a button to copy code, when code is displayed in content.
+ *
+ * Adds a button to copy code when code is displayed in content.
  */
 final class CopyCode extends CMSPlugin implements SubscriberInterface
 {
-	/**
-	 *
-	 * Load the language file on instantiation.
-	 *
-	 * @var bool
-	 */
-	protected $autoloadLanguage = true;
+    /**
+     * Load the language file on instantiation.
+     *
+     * @var bool
+     */
+    protected $autoloadLanguage = true;
 
-	/**
-	 * Get the methods to be called on events
-	 *
-	 * @return string[], each item being an event => method
-	 *
-	 */
-	public static function getSubscribedEvents(): array
-	{
-		return [
-			'onBeforeCompileHead' => 'addCopyCodeButton'
-                ];
+    /**
+     * Constructor.
+     */
+    public function __construct(array $config, CMSApplicationInterface $app)
+    {
+        parent::__construct($config);
+
+        $this->setApplication($app);
     }
 
-	/**
-	 * Add the Javascript and CSS to copy displayed code
-	 *
-	 * @param   BeforeCompileHeadEvent  $event
-	 *
-	 * @return  void
-	 */
-	public function addCopyCodeButton(BeforeCompileHeadEvent $event): void
+    /**
+     * Get the methods to be called on events.
+     */
+    public static function getSubscribedEvents(): array
+    {
+        return [
+            'onBeforeCompileHead' => 'addCopyCodeButton',
+        ];
+    }
+
+    /**
+     * Add the JavaScript and CSS to copy displayed code.
+     */
+    public function addCopyCodeButton(BeforeCompileHeadEvent $event): void
     {
         $app = $event->getApplication();
 
@@ -77,7 +80,7 @@ final class CopyCode extends CMSPlugin implements SubscriberInterface
             'media/plg_system_copycode/css/copycode.css'
         );
 
-        /* Load the language strings for the JavaScript */
+        // Load the language strings for JavaScript.
         Text::script('PLG_SYSTEM_COPYCODE_COPY');
         Text::script('PLG_SYSTEM_COPYCODE_COPIED');
         Text::script('PLG_SYSTEM_COPYCODE_FAILED');

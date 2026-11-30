@@ -1,19 +1,21 @@
 <updates>
 	<update>
-		<name>CopyCode</name>
-		<description>CopyCode Plugin for Joomla 6</description>
+		<name>System - CopyCode</name>
+		<description>CopyCode plugin for Joomla</description>
 		<element>copycode</element>
 		<type>plugin</type>
 		<folder>system</folder>
-		<version>1.0.0</version>
 		<client>site</client>
+		<version>1.1.0</version>
 		<downloads>
-			<downloadurl type="upgrade" format="zip">https://github.com/brianteeman/copyplugin/archive/refs/tags/beta.zip</downloadurl>
+			<downloadurl type="full" format="zip">https://github.com/brianteeman/copyplugin/releases/latest/download/plg_system_copycode.zip</downloadurl>
 		</downloads>
-		<tags>Stable</tags>
+		<tags>
+			<tag>stable</tag>
+		</tags>
 		<maintainer>Brian Teeman</maintainer>
 		<maintainerurl>https://brian.teeman.net</maintainerurl>
-		<targetplatform name="joomla" version="((6.[12345])" />
+		<targetplatform name="joomla" version="6.[0-9]+"/>
 		<php_minimum>8.3</php_minimum>
 	</update>
 </updates>
